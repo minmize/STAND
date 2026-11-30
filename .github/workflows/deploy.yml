@@ -17,6 +17,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: STAND product design overview
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,9 +28,10 @@ jobs:
       - run: |
           if [ -f package-lock.json ]; then npm ci; else npm install; fi
       - run: npm run build
+      - run: rm -rf ../_site && cp -r dist ../_site
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
 
   deploy:
     environment:
